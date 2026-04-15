@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 const ModeloTitulo = styled.div`
-    background: linear-gradient(45deg, #cb356b, #bd3f32);
+    background: linear-gradient(45deg, #359bcb, #9cd3ec);
     color: white;
     padding: 32px; 
 `
@@ -21,13 +21,18 @@ const dataFormato = {
     month: "long"
 }
 
+const contador = styled.div`
+    color: white;
+`
+
 const DataFinal = DataHoje
     .toLocaleDateString("pt-br", dataFormato)
 
 
-export function Titulo({nome}) {
+export function Titulo({nome,texto}) {
     return <ModeloTitulo>
         <TituloNome>{nome}</TituloNome>
         <TituloData>{DataFinal}</TituloData>
+        <contador>{texto}</contador>
     </ModeloTitulo>
 }
